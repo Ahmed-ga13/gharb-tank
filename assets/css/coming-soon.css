@@ -1,0 +1,304 @@
+/*=============== COMING SOON ===============*/
+.coming__soon {
+    position: relative;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, var(--bg-dark) 0%, var(--bg-navy) 100%);
+    padding-block: 4rem 6rem;
+    padding-inline: 1.5rem;
+
+    .coming__container {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+        max-width: 720px;
+        width: 100%;
+
+        .coming__logo {
+            img {
+                height: 44px;
+                width: auto;
+                object-fit: contain;
+            }
+        }
+
+        .coming__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(92, 151, 217, 0.12);
+            border: 1px solid rgba(92, 151, 217, 0.35);
+            color: var(--light-blue);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: var(--font-semi-bold);
+
+            .badge__dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: var(--teal);
+                animation: pulseDot 1.6s ease-in-out infinite;
+            }
+        }
+
+        .coming__title {
+            font-size: clamp(2rem, 4.5vw, 3.3rem);
+            font-weight: var(--font-bold);
+            line-height: 1.35;
+            color: var(--white);
+
+            .coming__highlight {
+                display: block;
+                color: var(--light-blue);
+                margin-top: 4px;
+            }
+        }
+
+        .coming__description {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: var(--font-regular);
+            line-height: 1.85;
+            color: var(--gray);
+            max-width: 580px;
+        }
+
+        .coming__actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            margin-top: 8px;
+
+            .coming__whatsapp {
+                background-color: var(--blue);
+                color: var(--white);
+                padding: 12px 30px;
+                font-size: 15px;
+
+                i {
+                    font-size: 18px;
+                }
+
+                &:hover {
+                    background-color: var(--light-blue);
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 25px rgba(51, 101, 161, 0.35);
+                }
+            }
+
+            .coming__socials {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+
+                a {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    background-color: rgba(255, 255, 255, 0.06);
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                    color: var(--white);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 17px;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        background-color: var(--blue);
+                        border-color: var(--light-blue);
+                        transform: translateY(-3px);
+                    }
+                }
+            }
+        }
+
+        .coming__copyright {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--gray);
+            opacity: 0.75;
+        }
+    }
+
+    /*=============== STARS & PLANET ===============*/
+    .coming__stars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+
+        .star {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.45);
+            animation: twinkle 4s ease-in-out infinite;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            }
+
+            &::before {
+                width: 110px;
+                height: 1.5px;
+            }
+
+            &::after {
+                width: 1.5px;
+                height: 110px;
+                background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            }
+
+            &.star__1 {
+                top: 16%;
+                left: 78%;
+                animation-delay: 0s;
+            }
+
+            &.star__2 {
+                top: 26%;
+                left: 12%;
+                animation-delay: 1.2s;
+            }
+
+            &.star__3 {
+                top: 52%;
+                left: 86%;
+                animation-delay: 2.2s;
+            }
+        }
+    }
+
+    .coming__planet {
+        position: absolute;
+        left: 50%;
+        top: 82%;
+        transform: translateX(-50%);
+        width: 180vw;
+        height: 180vw;
+        min-width: 1800px;
+        min-height: 1800px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 0%, var(--planet-top) 0%, var(--planet-dark) 16%, var(--bg-dark) 40%);
+        box-shadow: 0 -20px 80px rgba(92, 151, 217, 0.15), inset 0 2px 30px rgba(92, 151, 217, 0.25);
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/*=============== RESPONSIVE ===============*/
+@media (max-width: 1200px) {
+    /*=============== COMING SOON ===============*/
+    .coming__soon {
+        .coming__container {
+            max-width: 660px;
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    /*=============== COMING SOON ===============*/
+    .coming__soon {
+        .coming__stars {
+            .star {
+                &::before {
+                    width: 85px;
+                }
+
+                &::after {
+                    height: 85px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    /*=============== COMING SOON ===============*/
+    .coming__soon {
+        .coming__container {
+            gap: 20px;
+
+            .coming__logo {
+                img {
+                    height: 38px;
+                }
+            }
+        }
+
+        .coming__planet {
+            top: 86%;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    /*=============== COMING SOON ===============*/
+    .coming__soon {
+        .coming__container {
+            gap: 18px;
+
+            .coming__title {
+                font-size: 28px;
+            }
+
+            .coming__description {
+                font-size: 14px;
+            }
+        }
+
+        .coming__stars {
+            .star {
+                &::before {
+                    width: 65px;
+                }
+
+                &::after {
+                    height: 65px;
+                }
+            }
+        }
+    }
+}
