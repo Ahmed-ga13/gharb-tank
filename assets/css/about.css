@@ -1,0 +1,634 @@
+/*=============== ABOUT ===============*/
+.about {
+    background-color: var(--bg-light);
+    color: var(--dark-navy);
+    padding-block: 6rem;
+
+    .about__container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 64px;
+
+        .about__content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+
+            .about__badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background-color: var(--white);
+                color: var(--dark-navy);
+                padding: 6px 16px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: var(--font-semi-bold);
+                box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+
+                .badge__dot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background-color: var(--teal);
+                }
+            }
+
+            .about__title {
+                font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+                font-weight: var(--font-bold);
+                line-height: 1.35;
+                color: var(--dark-navy);
+
+                .about__highlight {
+                    display: block;
+                    color: var(--light-blue);
+                }
+            }
+
+            .about__description {
+                font-size: 15.5px;
+                font-weight: var(--font-regular);
+                line-height: 1.9;
+                color: var(--text-muted);
+            }
+
+            .about__list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 4px;
+
+                .about__item {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 15px;
+                    font-weight: var(--font-semi-bold);
+                    color: var(--dark-navy);
+
+                    i {
+                        color: var(--dark-navy);
+                        font-size: 13px;
+                    }
+                }
+            }
+
+            .about__btn {
+                background-color: var(--blue);
+                color: var(--white);
+                padding: 12px 32px;
+                margin-top: 8px;
+
+                &:hover {
+                    background-color: var(--light-blue);
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 20px rgba(51, 101, 161, 0.25);
+                }
+            }
+        }
+
+        /*=============== ABOUT VISUAL ===============*/
+        .about__visual {
+            position: relative;
+            background-color: var(--bg-card-blue);
+            border-radius: 22px;
+            padding: 84px 36px 56px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            &::before {
+                content: '';
+                position: absolute;
+                width: 310px;
+                height: 310px;
+                border-radius: 50%;
+                border: 1px solid rgba(92, 151, 217, 0.22);
+                pointer-events: none;
+            }
+
+            .visual__badge__top {
+                position: absolute;
+                top: 22px;
+                right: 26px;
+                background-color: var(--mint);
+                color: #064e3b;
+                padding: 14px 22px;
+                border-radius: 12px;
+                font-size: 13.5px;
+                font-weight: var(--font-semi-bold);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                box-shadow: 0 8px 20px rgba(33, 182, 168, 0.14);
+                z-index: 3;
+
+                .dot__indicator {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background-color: #065f46;
+                }
+            }
+
+            .visual__dashboard {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                background-color: var(--bg-light);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+                border-radius: 14px;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+                overflow: hidden;
+
+                .dashboard__header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 12px 16px;
+                    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+
+                    .dashboard__title {
+                        font-size: 12.5px;
+                        font-weight: var(--font-semi-bold);
+                        color: var(--dark-navy);
+                    }
+
+                    .dashboard__dots {
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+
+                        span {
+                            width: 6px;
+                            height: 6px;
+                            border-radius: 50%;
+                            background-color: #93b4d8;
+                        }
+                    }
+                }
+
+                .dashboard__body {
+                    display: grid;
+                    grid-template-columns: 92px 1fr;
+                    gap: 14px;
+                    padding: 14px;
+
+                    .dashboard__sidebar {
+                        background-color: #e9f0f8;
+                        border-radius: 10px;
+                        padding: 10px 6px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+
+                        .sidebar__item {
+                            text-align: center;
+                            padding: 7px 6px;
+                            border-radius: 8px;
+                            font-size: 11.5px;
+                            font-weight: var(--font-semi-bold);
+                            color: var(--text-muted);
+                            cursor: pointer;
+                            user-select: none;
+                            transition: all 0.25s ease;
+
+                            &:hover:not(.active) {
+                                background-color: rgba(147, 180, 216, 0.2);
+                                color: var(--dark-navy);
+                            }
+
+                            &.active {
+                                background-color: var(--mint);
+                                color: #064e3b;
+                            }
+                        }
+                    }
+
+                    .dashboard__main {
+                        display: flex;
+                        flex-direction: column;
+
+                        .dashboard__panel {
+                            display: none;
+                            flex-direction: column;
+                            gap: 12px;
+                            animation: panelFade 0.3s ease;
+
+                            &.active {
+                                display: flex;
+                            }
+                        }
+
+                        .main__heading {
+                            font-size: 16px;
+                            font-weight: var(--font-bold);
+                            color: var(--dark-navy);
+                            text-align: left;
+                        }
+
+                        .stats__grid {
+                            display: grid;
+                            grid-template-columns: repeat(3, 1fr);
+                            gap: 8px;
+
+                            .stat__card {
+                                background-color: #e9f0f8;
+                                border-radius: 8px;
+                                padding: 10px 8px;
+                                text-align: center;
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+
+                                &.stat__highlight {
+                                    background-color: var(--mint);
+
+                                    .stat__label,
+                                    .stat__value {
+                                        color: #065f46;
+                                    }
+                                }
+
+                                .stat__label {
+                                    font-size: 10.5px;
+                                    font-weight: var(--font-medium);
+                                    color: var(--text-muted);
+                                }
+
+                                .stat__value {
+                                    font-size: 14px;
+                                    font-weight: var(--font-bold);
+                                    color: var(--dark-navy);
+                                }
+                            }
+                        }
+
+                        .chart__box {
+                            background-color: #e9f0f8;
+                            border-radius: 10px;
+                            padding: 12px;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+
+                            .chart__label {
+                                font-size: 11px;
+                                font-weight: var(--font-medium);
+                                color: var(--text-muted);
+                                text-align: left;
+                            }
+
+                            .chart__bars {
+                                display: flex;
+                                flex-direction: row-reverse;
+                                align-items: flex-end;
+                                justify-content: space-between;
+                                gap: 6px;
+                                height: 64px;
+
+                                .bar {
+                                    flex: 1;
+                                    border-radius: 4px 4px 2px 2px;
+                                    background-color: #b8cde4;
+
+                                    &.bar__active {
+                                        background-color: var(--teal);
+                                    }
+
+                                    &:nth-child(1) { height: 26%; }
+                                    &:nth-child(2) { height: 34%; }
+                                    &:nth-child(3) { height: 42%; }
+                                    &:nth-child(4) { height: 50%; }
+                                    &:nth-child(5) { height: 58%; }
+                                    &:nth-child(6) { height: 66%; }
+                                    &:nth-child(7) { height: 74%; }
+                                    &:nth-child(8) { height: 82%; }
+                                    &:nth-child(9) { height: 90%; }
+                                    &:nth-child(10) { height: 100%; }
+                                }
+                            }
+                        }
+
+                        /*=============== DASHBOARD TASKS ===============*/
+                        .tasks__list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+
+                            .task__item {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                gap: 8px;
+                                background-color: #e9f0f8;
+                                padding: 9px 10px;
+                                border-radius: 8px;
+                                font-size: 11.5px;
+                                font-weight: var(--font-semi-bold);
+                                color: var(--dark-navy);
+                                cursor: pointer;
+                                user-select: none;
+                                transition: background-color 0.25s ease;
+
+                                .task__check {
+                                    width: 18px;
+                                    height: 18px;
+                                    border-radius: 5px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 10px;
+                                    background-color: var(--white);
+                                    color: var(--text-muted);
+                                }
+
+                                .task__name {
+                                    flex: 1;
+                                    text-align: right;
+                                }
+
+                                .task__status {
+                                    font-size: 10px;
+                                    padding: 3px 8px;
+                                    border-radius: 50px;
+                                    background-color: rgba(148, 163, 184, 0.25);
+                                    color: var(--text-muted);
+                                }
+
+                                &.completed {
+                                    .task__check {
+                                        background-color: var(--teal);
+                                        color: var(--white);
+                                    }
+
+                                    .task__status {
+                                        background-color: var(--mint);
+                                        color: #064e3b;
+                                    }
+                                }
+                            }
+                        }
+
+                        /*=============== DASHBOARD TEAM ===============*/
+                        .team__list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+
+                            .team__member {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                background-color: #e9f0f8;
+                                padding: 8px 10px;
+                                border-radius: 8px;
+
+                                .member__avatar {
+                                    width: 28px;
+                                    height: 28px;
+                                    border-radius: 50%;
+                                    background-color: var(--mint);
+                                    color: #064e3b;
+                                    font-size: 10.5px;
+                                    font-weight: var(--font-bold);
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+
+                                .member__info {
+                                    flex: 1;
+                                    text-align: right;
+
+                                    h4 {
+                                        font-size: 11.5px;
+                                        font-weight: var(--font-bold);
+                                        color: var(--dark-navy);
+                                    }
+
+                                    span {
+                                        font-size: 10px;
+                                        color: var(--text-muted);
+                                    }
+                                }
+
+                                .member__online {
+                                    width: 7px;
+                                    height: 7px;
+                                    border-radius: 50%;
+                                    background-color: var(--teal);
+                                }
+                            }
+                        }
+
+                        /*=============== DASHBOARD SETTINGS ===============*/
+                        .settings__list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+
+                            .setting__row {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                background-color: #e9f0f8;
+                                padding: 10px 12px;
+                                border-radius: 8px;
+                                font-size: 11.5px;
+                                font-weight: var(--font-semi-bold);
+                                color: var(--dark-navy);
+
+                                .toggle__btn {
+                                    position: relative;
+                                    width: 34px;
+                                    height: 18px;
+                                    border-radius: 50px;
+                                    background-color: #cbd5e1;
+                                    cursor: pointer;
+                                    transition: background-color 0.25s ease;
+
+                                    &::after {
+                                        content: '';
+                                        position: absolute;
+                                        top: 2px;
+                                        left: 2px;
+                                        width: 14px;
+                                        height: 14px;
+                                        border-radius: 50%;
+                                        background-color: var(--white);
+                                        transition: transform 0.25s ease;
+                                    }
+
+                                    &.active {
+                                        background-color: var(--teal);
+
+                                        &::after {
+                                            transform: translateX(16px);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .visual__badge__bottom {
+                position: absolute;
+                bottom: 24px;
+                left: -24px;
+                background-color: var(--bg-light);
+                border: 1px solid rgba(148, 163, 184, 0.3);
+                border-radius: 12px;
+                padding: 14px 20px;
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+                z-index: 3;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                text-align: left;
+
+                h4 {
+                    font-size: 14px;
+                    font-weight: var(--font-bold);
+                    color: var(--dark-navy);
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    i {
+                        font-size: 12px;
+                    }
+                }
+
+                p {
+                    font-size: 11.5px;
+                    font-weight: var(--font-medium);
+                    color: var(--text-muted);
+                }
+            }
+        }
+    }
+}
+
+@keyframes panelFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*=============== RESPONSIVE ===============*/
+@media (max-width: 1200px) {
+    /*=============== ABOUT ===============*/
+    .about {
+        .about__container {
+            gap: 42px;
+
+            .about__content {
+                .about__title {
+                    font-size: 36px;
+                }
+            }
+
+            .about__visual {
+                padding: 76px 26px 48px;
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    /*=============== ABOUT ===============*/
+    .about {
+        padding-block: 4.5rem;
+
+        .about__container {
+            grid-template-columns: 1fr;
+            gap: 48px;
+
+            .about__content {
+                .about__title {
+                    font-size: 32px;
+                }
+            }
+
+            .about__visual {
+                .visual__badge__bottom {
+                    left: 16px;
+                    bottom: 16px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    /*=============== ABOUT ===============*/
+    .about {
+        .about__container {
+            .about__content {
+                .about__title {
+                    font-size: 28px;
+                }
+
+                .about__description {
+                    font-size: 14.5px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    /*=============== ABOUT ===============*/
+    .about {
+        padding-block: 3.5rem;
+
+        .about__container {
+            .about__content {
+                .about__title {
+                    font-size: 25px;
+                }
+            }
+
+            .about__visual {
+                padding: 74px 16px 86px;
+
+                .visual__badge__top {
+                    top: 16px;
+                    right: 16px;
+                    padding: 10px 14px;
+                    font-size: 12px;
+                }
+
+                .visual__dashboard {
+                    .dashboard__body {
+                        grid-template-columns: 1fr;
+
+                        .dashboard__sidebar {
+                            flex-direction: row;
+                            justify-content: space-between;
+                        }
+                    }
+                }
+
+                .visual__badge__bottom {
+                    padding: 10px 14px;
+
+                    h4 {
+                        font-size: 12.5px;
+                    }
+                }
+            }
+        }
+    }
+}

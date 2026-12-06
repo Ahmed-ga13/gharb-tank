@@ -1,0 +1,203 @@
+/*=============== SERVICES ===============*/
+.services {
+    background-color: var(--bg-light);
+    color: var(--dark-navy);
+    padding-block: 5rem 6rem;
+
+    .services__container {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+
+        .services__header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+
+            .services__badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background-color: var(--white);
+                color: var(--dark-navy);
+                padding: 6px 16px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: var(--font-semi-bold);
+                box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+
+                .badge__dot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background-color: var(--teal);
+                }
+            }
+
+            .services__title {
+                font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+                font-weight: var(--font-bold);
+                color: var(--dark-navy);
+                line-height: 1.35;
+            }
+
+            .services__description {
+                font-size: 15px;
+                font-weight: var(--font-regular);
+                color: var(--text-muted);
+                max-width: 660px;
+                line-height: 1.8;
+            }
+        }
+
+        /*=============== SERVICES GRID ===============*/
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+
+            .service__card {
+                background-color: #eaf2fb;
+                border: 1px solid #b8d3f2;
+                border-radius: 16px;
+                padding: 28px 30px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 28px;
+                transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+                &:hover {
+                    transform: translateY(-4px);
+                    border-color: var(--light-blue);
+                    box-shadow: 0 14px 30px rgba(51, 101, 161, 0.1);
+
+                    .card__arrow {
+                        transform: translateX(-6px);
+                        color: var(--blue);
+                    }
+                }
+
+                .card__top {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+
+                    .card__icon {
+                        width: 44px;
+                        height: 44px;
+                        border-radius: 10px;
+                        background-color: #13345b;
+                        color: var(--white);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 18px;
+                    }
+
+                    .card__title {
+                        font-size: 20px;
+                        font-weight: var(--font-bold);
+                        color: var(--dark-navy);
+                    }
+
+                    .card__text {
+                        font-size: 14.5px;
+                        font-weight: var(--font-regular);
+                        color: var(--text-muted);
+                        line-height: 1.75;
+                    }
+                }
+
+                .card__arrow {
+                    align-self: flex-end;
+                    color: var(--dark-navy);
+                    font-size: 15px;
+                    transition: transform 0.3s ease, color 0.3s ease;
+                }
+            }
+        }
+    }
+}
+
+/*=============== RESPONSIVE ===============*/
+@media (max-width: 1200px) {
+    /*=============== SERVICES ===============*/
+    .services {
+        .services__container {
+            .services__grid {
+                gap: 20px;
+
+                .service__card {
+                    padding: 24px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    /*=============== SERVICES ===============*/
+    .services {
+        padding-block: 4rem 5rem;
+
+        .services__container {
+            .services__header {
+                .services__title {
+                    font-size: 32px;
+                }
+            }
+
+            .services__grid {
+                gap: 18px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    /*=============== SERVICES ===============*/
+    .services {
+        .services__container {
+            .services__header {
+                .services__title {
+                    font-size: 28px;
+                }
+            }
+
+            .services__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    /*=============== SERVICES ===============*/
+    .services {
+        padding-block: 3.5rem 4rem;
+
+        .services__container {
+            .services__header {
+                .services__title {
+                    font-size: 25px;
+                }
+            }
+
+            .services__grid {
+                .service__card {
+                    padding: 20px;
+                    gap: 20px;
+
+                    .card__top {
+                        .card__title {
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
